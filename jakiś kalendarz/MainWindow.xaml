@@ -12,6 +12,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,20">
             <TextBlock x:Name="TimeText" Text="HH:mm:ss" FontSize="42" HorizontalAlignment="Center"/>
             <TextBlock x:Name="DateText" Text="DD.MM.YYYY" FontSize="18" HorizontalAlignment="Center"/>
@@ -30,9 +31,14 @@
             </Grid.RowDefinitions>
             <TextBlock x:Name="StatusText" Text="Wybierz miasto, aby pobrać pogodę." FontWeight="SemiBold" Margin="0,0,0,10"/>
             <Border Grid.Row="1" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="12">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <TextBlock x:Name="WeatherText" TextWrapping="Wrap" FontFamily="Consolas"/>
-                </ScrollViewer>
+                <Grid>
+                    <StackPanel x:Name="WeatherResultPanel" Visibility="Collapsed">
+                        <TextBlock x:Name="TemperatureText" Text="Temperatura: —" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WindSpeedText" Text="Prędkość wiatru: —" FontSize="20" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WeatherDescriptionText" Text="Pogoda: —" FontSize="20"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ErrorText" Text="Nie udało się pobrać pogody." Foreground="DarkRed" FontSize="18" FontWeight="SemiBold" Visibility="Collapsed"/>
+                </Grid>
             </Border>
             <TextBlock x:Name="DownloadedText" Grid.Row="2" Margin="0,10,0,0" Foreground="Gray"/>
         </Grid>
